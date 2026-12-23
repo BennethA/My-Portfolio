@@ -12,7 +12,7 @@ const Contact = () => {
       detail: "Quick chat",
     },
     {
-      link: "http://x.com/dev_benneth",
+      link: "http://x.com/roi_benn",
       icon: <FaSquareXTwitter />,
       name: "X",
       detail: "Design thoughts",
