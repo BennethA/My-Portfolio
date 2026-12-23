@@ -41,7 +41,7 @@ const About = () => {
           whileInView={{ opacity: 1, x: 0 }}
           className="text-lg leading-relaxed text-slate-300"
         >
-          Hello! I'm Benneth Addo, a frontend developer and visual designer
+          Hello! I am Benneth Addo, a frontend developer and visual designer
           focused on building high-impact web experiences that feel premium,
           performant, and clear. My strength is combining React, Motion, and
           Tailwind CSS with brand-forward design for flyers, banners, and

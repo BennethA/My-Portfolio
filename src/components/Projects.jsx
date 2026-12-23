@@ -16,9 +16,21 @@ import gyeNyame from "../assets/images/designs/Gye Nyame.jpeg";
 import namingCeremony from "../assets/images/designs/Naming Cermony Card.jpeg";
 import roofConstruction from "../assets/images/designs/Construction.jpeg";
 import soulsLivingFaith from "../assets/images/designs/Souls Living Faith.jpeg";
+import amandasIndomie from "../assets/images/designs/Amanda's Indomie.jpg";
+import atuahene from "../assets/images/designs/Atuahene Funeral Flyer.jpg";
+import ewukuba from "../assets/images/designs/Ewukuba Cold Store.jpg";
+import filisBakery from "../assets/images/designs/Fili's Bakery.jpg";
+import filisCloset from "../assets/images/designs/Fili's Closet.jpg";
+import tilapia from "../assets/images/designs/Fresh Tilapia.jpg";
+import laundry from "../assets/images/designs/Laundry.jpg";
+import mavis from "../assets/images/designs/Mavis Store.jpg";
+import technology from "../assets/images/designs/Technology.jpg";
+import tillyBee from "../assets/images/designs/TillyBee.jpg";
+import weddingInvitation from "../assets/images/designs/Wedding Invitation.jpg";
 
 const Projects = () => {
   const [activeDesign, setActiveDesign] = useState(null);
+  const [showAllDesigns, setShowAllDesigns] = useState(false);
 
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -99,6 +111,14 @@ const Projects = () => {
       impact: "Brand visibility / Social promo",
     },
     {
+      title: "Amanda's Indomie",
+      image: amandasIndomie,
+      description:
+        "An appetizing banner set spotlighting menu variety, event packages, and booking details.",
+      tools: ["Photoshop", "CorelDRAW"],
+      impact: "Event marketing",
+    },
+    {
       title: "Bellelove Catering",
       image: bellelove,
       description:
@@ -161,6 +181,86 @@ const Projects = () => {
         "A ministry flyer with bold messaging, structured sections, and a clear invite path.",
       tools: ["Photoshop", "CorelDRAW"],
       impact: "Ministry event / Outreach",
+    },
+    {
+      title: "Atuahene Funeral Flyer",
+      image: atuahene,
+      description:
+        "A respectful memorial flyer presenting service details with clear visual hierarchy.",
+      tools: ["Photoshop", "CorelDRAW"],
+      impact: "Memorial / Event flyer",
+    },
+    {
+      title: "Ewukuba Cold Store",
+      image: ewukuba,
+      description:
+        "A retail promotion for a cold store, designed to make products and contact details easy to find.",
+      tools: ["Photoshop", "CorelDRAW"],
+      impact: "Retail promotion",
+    },
+    {
+      title: "Fili's Bakery",
+      image: filisBakery,
+      description:
+        "A bakery design showcasing fresh products in a clear, inviting promotional layout.",
+      tools: ["Photoshop", "CorelDRAW"],
+      impact: "Food / Retail promo",
+    },
+    {
+      title: "Fili's Closet",
+      image: filisCloset,
+      description:
+        "A fashion retail graphic bringing product imagery and store details together.",
+      tools: ["Photoshop", "CorelDRAW"],
+      impact: "Fashion / Retail promo",
+    },
+    {
+      title: "Fresh Tilapia",
+      image: tilapia,
+      description:
+        "A product flyer for fresh tilapia, with a direct layout for product and ordering information.",
+      tools: ["Photoshop", "CorelDRAW"],
+      impact: "Product promotion",
+    },
+    {
+      title: "Laundry Service",
+      image: laundry,
+      description:
+        "A service promotion that highlights laundry offerings and makes inquiries straightforward.",
+      tools: ["Photoshop", "CorelDRAW"],
+      impact: "Service promo",
+    },
+    {
+      title: "Mavis Store",
+      image: mavis,
+      description:
+        "A retail design presenting store products and details in a bold promotional format.",
+      tools: ["Photoshop", "CorelDRAW"],
+      impact: "Retail promotion",
+    },
+    {
+      title: "Technology",
+      image: technology,
+      description:
+        "A technology-themed promotional design with a focused product-led composition.",
+      tools: ["Photoshop", "CorelDRAW"],
+      impact: "Technology / Promotion",
+    },
+    {
+      title: "TillyBee",
+      image: tillyBee,
+      description:
+        "A branded promotional graphic designed to give the business a distinctive visual presence.",
+      tools: ["Photoshop", "CorelDRAW"],
+      impact: "Brand promotion",
+    },
+    {
+      title: "Wedding Invitation",
+      image: weddingInvitation,
+      description:
+        "A wedding invitation design balancing decorative detail with legible event information.",
+      tools: ["CorelDRAW"],
+      impact: "Wedding / Print-ready",
     },
   ];
 
@@ -266,56 +366,71 @@ const Projects = () => {
       </motion.p>
 
       <motion.div className="mt-10 grid gap-6 lg:grid-cols-3">
-        {designProjects.map((project, index) => (
-          <div
-            key={index}
-            className="glass-panel rounded-3xl p-6 transition hover:-translate-y-1 hover:border-amber-200/40"
-          >
-            <motion.div
-              transition={{ duration: 1.2 }}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              className="flex h-[220px] w-full items-center overflow-hidden rounded-2xl border border-white/10 bg-black/30"
+        {(showAllDesigns ? designProjects : designProjects.slice(0, 6)).map(
+          (project, index) => (
+            <div
+              key={index}
+              className="glass-panel rounded-3xl p-6 transition hover:-translate-y-1 hover:border-amber-200/40"
             >
-              <img
-                src={project.image}
-                alt={project.title}
-                loading="lazy"
-                className="w-full object-cover"
-              />
-            </motion.div>
-
-            <div className="mt-6">
-              <div className="flex items-center justify-between">
-                <h6 className="text-xl font-semibold">{project.title}</h6>
-                <span className="rounded-full border border-white/10 px-3 py-1 text-xs uppercase tracking-[0.25em] text-slate-400">
-                  {project.impact}
-                </span>
-              </div>
-              <p className="mt-3 text-sm text-slate-300">
-                {project.description}
-              </p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {project.tools.map((tool, idx) => (
-                  <div
-                    key={idx}
-                    className="rounded-full border border-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-slate-400"
-                  >
-                    {tool}
-                  </div>
-                ))}
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveDesign(project)}
-                className="mt-5 inline-flex rounded-full border border-white/20 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/80 hover:border-amber-200 hover:text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              <motion.div
+                transition={{ duration: 1.2 }}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                className="flex h-[220px] w-full items-center overflow-hidden rounded-2xl border border-white/10 bg-black/30"
               >
-                View Design
-              </button>
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  loading="lazy"
+                  className="w-full object-cover"
+                />
+              </motion.div>
+
+              <div className="mt-6">
+                <div className="flex items-center justify-between">
+                  <h6 className="text-xl font-semibold">{project.title}</h6>
+                  <span className="rounded-full border border-white/10 px-3 py-1 text-xs uppercase tracking-[0.25em] text-slate-400">
+                    {project.impact}
+                  </span>
+                </div>
+                <p className="mt-3 text-sm text-slate-300">
+                  {project.description}
+                </p>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {project.tools.map((tool, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-full border border-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-slate-400"
+                    >
+                      {tool}
+                    </div>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveDesign(project)}
+                  className="mt-5 inline-flex rounded-full border border-white/20 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/80 hover:border-amber-200 hover:text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                >
+                  View Design
+                </button>
+              </div>
             </div>
-          </div>
-        ))}
+          ),
+        )}
       </motion.div>
+
+      <div className="mt-8 flex justify-center">
+        <button
+          type="button"
+          aria-expanded={showAllDesigns}
+          onClick={() => setShowAllDesigns((isShowingAll) => !isShowingAll)}
+          className="rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white/85 transition hover:border-amber-200 hover:text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+        >
+          {showAllDesigns
+            ? "Show fewer designs"
+            : `See all ${designProjects.length} designs`}
+        </button>
+      </div>
 
       {activeDesign &&
         createPortal(

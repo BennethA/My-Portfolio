@@ -9,7 +9,7 @@ const Navbar = () => {
     { path: "about", name: "About" },
     { path: "technologies", name: "Technologies" },
     { path: "projects", name: "Projects" },
-    { path: "design", name: "Design" },
+    { path: "design", name: "Designs" },
     { path: "contact", name: "Contact" },
   ];
 
