@@ -443,7 +443,6 @@ const Projects = () => {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              padding: "2.5rem 1rem",
             }}
             role="dialog"
             aria-modal="true"
@@ -452,42 +451,27 @@ const Projects = () => {
           >
             <div
               style={{
-                maxHeight: "90vh",
-                width: "80%",
-                maxWidth: "40rem",
+                width: "100vw",
+                height: "100dvh",
                 display: "flex",
-                flexDirection: "column",
-                borderRadius: "1.5rem",
-                border: "1px solid rgba(255,255,255,0.15)",
-                background: "#0b0f1a",
-                padding: "1.5rem",
-                boxShadow: "0 30px 80px rgba(0,0,0,0.45)",
+                alignItems: "center",
+                justifyContent: "center",
               }}
               onClick={(event) => event.stopPropagation()}
             >
-              <div className="flex items-center justify-between gap-4">
-                <h3 className="mt-2 text-2xl font-semibold">
-                  {activeDesign.title}
-                </h3>
-                <button
-                  type="button"
-                  onClick={() => setActiveDesign(null)}
-                  className="rounded-full border border-white/20 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/80 hover:border-amber-200 hover:text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
-                >
-                  Close
-                </button>
-              </div>
-              <div
-                className="mt-6 rounded-2xl border border-white/10 p-4"
-                style={{ maxHeight: "70vh", overflow: "auto" }}
+              <button
+                type="button"
+                aria-label="Close design preview"
+                onClick={() => setActiveDesign(null)}
+                className="fixed right-4 top-4 z-10 flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-black/70 text-3xl leading-none text-white shadow-lg transition hover:border-amber-200 hover:text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
               >
-                <img
-                  src={activeDesign.image}
-                  alt={activeDesign.title}
-                  className="mx-auto w-auto h-auto rounded-xl object-contain"
-                  style={{ maxHeight: "68vh" }}
-                />
-              </div>
+                ×
+              </button>
+              <img
+                src={activeDesign.image}
+                alt={activeDesign.title}
+                className="block h-full w-full object-contain"
+              />
             </div>
           </div>,
           document.body,
