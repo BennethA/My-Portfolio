@@ -39,10 +39,6 @@ const Hero = () => {
               <p className="text-2xl font-semibold text-white">4+ years</p>
               <p>Frontend delivery</p>
             </div>
-            <div>
-              <p className="text-2xl font-semibold text-white">12 projects</p>
-              <p>Shipped in production</p>
-            </div>
           </div>
         </motion.div>
 

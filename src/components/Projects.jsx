@@ -6,7 +6,7 @@ import jodelImg from "../assets/images/jodel-clone.jpg";
 import zippyCartImg from "../assets/images/zippycart.png";
 import invoiceAppImg from "../assets/images/invoice-app.jpg";
 import logWorldImg from "../assets/images/log-world.jpg";
-import ak3ak3 from "../assets/images/designs/Ak3 Ak3 balm.jpeg";
+import ak3ak3 from "../assets/images/designs/Ak3 Ak3 balm.png";
 import emishair from "../assets/images/designs/Emi's Hair.jpeg";
 import bellelove from "../assets/images/designs/Bellelove.jpeg";
 import byHisGrace from "../assets/images/designs/By His Grace.jpeg";
