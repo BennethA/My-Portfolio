@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { MdEmail } from "react-icons/md";
 import { BsGithub } from "react-icons/bs";
-import { FaSquareXTwitter, FaWhatsapp } from "react-icons/fa6";
+import { FaSquareXTwitter, FaWhatsapp, FaTiktok } from "react-icons/fa6";
 
 const Contact = () => {
   const socials = [
@@ -29,35 +29,39 @@ const Contact = () => {
       name: "GitHub",
       detail: "Code portfolio",
     },
+    {
+      link: "https://www.tiktok.com/@roinneth",
+      icon: <FaTiktok />,
+      name: "TikTok",
+      detail: "@roinneth",
+    },
   ];
   return (
-    <section id="contact" className="pb-24 pt-20">
+    <section id="contact" className="pb-28 pt-24 md:pt-32">
       <motion.h2
-        transition={{ duration: 1.5 }}
-        initial={{ opacity: 0, x: -100 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        className="font-display text-3xl md:text-5xl"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="font-display text-5xl leading-[0.95] md:text-7xl"
       >
-        Let’s Build Something Magnetic
+        Let’s make
+        <span className="block text-[#dfff00]">something great.</span>
       </motion.h2>
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
+      <div className="editorial-rule mt-10 grid gap-10 pt-8 lg:grid-cols-[1.2fr_0.8fr]">
         <motion.div
-          transition={{ duration: 0.8 }}
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          className="glass-panel rounded-3xl p-8"
+          viewport={{ once: true }}
         >
-          <p className="text-xs uppercase tracking-[0.3em] text-amber-200/80">
-            Availability
-          </p>
-          <p className="mt-4 text-slate-300">
+          <p className="text-xs uppercase tracking-[0.25em] text-[#dfff00]">Availability</p>
+          <p className="mt-5 max-w-xl text-xl leading-relaxed text-[#b9b5aa]">
             If you have a launch, redesign, or new product concept, I can help
             shape the interface, design marketing assets, and ship the React
             build.
           </p>
           <a
             href="mailto:addobenneth6@gmail.com"
-            className="mt-6 inline-flex rounded-full bg-amber-300 px-6 py-3 text-sm font-semibold text-slate-900 hover:bg-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+            className="mt-7 inline-flex rounded-full bg-[#dfff00] px-6 py-3 text-sm font-bold text-[#0b0b0a] transition-transform hover:-translate-y-1"
           >
             Send an Email
           </a>
@@ -68,21 +72,24 @@ const Contact = () => {
             <motion.a
               key={index}
               href={social.link}
-              initial={{ opacity: 0, x: 100 }}
-              transition={{ duration: index + 1 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              className="glass-panel flex items-center justify-between gap-3 rounded-2xl px-5 py-4 hover:border-amber-200/50 focus-visible:text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              target={social.link.startsWith("http") ? "_blank" : undefined}
+              rel={social.link.startsWith("http") ? "noopener noreferrer" : undefined}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.06 }}
+              className="editorial-rule flex items-center justify-between gap-3 py-4 text-[#b9b5aa] transition-colors hover:text-[#dfff00]"
             >
               <div className="flex items-center gap-3">
-                <span className="text-2xl text-amber-200">{social.icon}</span>
+                <span className="text-2xl text-[#dfff00]">{social.icon}</span>
                 <div>
                   <p className="font-semibold text-white">{social.name}</p>
-                  <p className="text-xs uppercase tracking-[0.3em] text-slate-400">
+                  <p className="text-xs uppercase tracking-[0.25em] text-[#77736a]">
                     {social.detail}
                   </p>
                 </div>
               </div>
-              <span className="text-sm text-slate-400">→</span>
+              <span className="text-sm text-[#77736a]">→</span>
             </motion.a>
           ))}
         </div>

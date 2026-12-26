@@ -9,19 +9,6 @@ import { motion } from "motion/react";
 import { DiPhotoshop } from "react-icons/di";
 import { SiCoreldraw } from "react-icons/si";
 
-const iconVariants = (duration) => ({
-  initial: { y: -10 },
-  animate: {
-    y: [10, -10],
-    transition: {
-      ease: "linear",
-      repeat: Infinity,
-      duration: duration,
-      repeatType: "reverse",
-    },
-  },
-});
-
 const technologies = [
   {
     icon: <RiHtml5Fill className="text-7xl text-[#0096FF]" />,
@@ -54,34 +41,28 @@ const technologies = [
 ];
 const Technologies = () => {
   return (
-    <section id="technologies" className="py-20">
+    <section id="technologies" className="overflow-hidden py-24 md:py-32">
       <motion.h1
-        transition={{ duration: 0.5 }}
-        initial={{ opacity: 0, x: -100 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        className="font-display text-3xl md:text-5xl"
-      >
-        Tools I Build With
-      </motion.h1>
-      <motion.div
-        transition={{ duration: 1 }}
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        className="mt-10 gap-7 flex items-center justify-center flex-wrap"
+        viewport={{ once: true }}
+        className="font-display text-4xl md:text-6xl"
       >
-        {technologies.map((item, index) => (
-          <motion.div
-            key={index}
-            initial="initial"
-            animate="animate"
-            variants={iconVariants(index + 1)}
-            className="glass-panel flex flex-col flex-wrap items-center gap-4 rounded-2xl p-6 text-center"
-          >
-            {item.icon}
-            <p className="text-sm font-semibold text-slate-200">{item.name}</p>
-          </motion.div>
-        ))}
-      </motion.div>
+        Tools I work with
+      </motion.h1>
+      <div className="editorial-rule mt-8 overflow-hidden border-b py-5">
+        <div className="marquee-track flex w-max items-center">
+          {[...technologies, ...technologies].map((item, index) => (
+            <div
+              key={`${item.name}-${index}`}
+              className="flex min-w-[240px] items-center gap-4 border-r border-white/10 px-8"
+            >
+              <span className="[&>svg]:h-10 [&>svg]:w-10">{item.icon}</span>
+              <p className="font-display text-xl font-semibold">{item.name}</p>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
   );
 };

@@ -4,13 +4,13 @@ import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
 
 const App = () => {
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#05060a] text-slate-100 selection:bg-amber-300 selection:text-slate-900">
+    <div className="min-h-screen overflow-x-hidden bg-[#0b0b0a] text-[#eeeae2] selection:bg-[#dfff00] selection:text-[#0b0b0a]">
       <a href="#main" className="skip-link">
         Skip to main content
       </a>
       <div className="relative">
-        <div className="hero-orb pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[520px] -translate-x-1/2 opacity-80 blur-2xl" />
-        <div className="px-4 md:px-10 lg:px-20">
+        <div className="page-grid pointer-events-none absolute inset-0" />
+        <div className="relative px-5 md:px-10 lg:px-16">
           <Router>
             <Navbar />
             <main id="main" tabIndex={-1}>

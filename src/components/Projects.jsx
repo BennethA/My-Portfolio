@@ -31,6 +31,7 @@ import weddingInvitation from "../assets/images/designs/Wedding Invitation.jpg";
 const Projects = () => {
   const [activeDesign, setActiveDesign] = useState(null);
   const [showAllDesigns, setShowAllDesigns] = useState(false);
+  const [designFilter, setDesignFilter] = useState("All");
 
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -264,13 +265,52 @@ const Projects = () => {
     },
   ];
 
+  const getDesignCategory = (project) => {
+    const searchableText =
+      `${project.title} ${project.description} ${project.impact}`.toLowerCase();
+
+    if (
+      searchableText.includes("invitation") ||
+      searchableText.includes("ceremony") ||
+      searchableText.includes("wedding") ||
+      searchableText.includes("memorial") ||
+      searchableText.includes("funeral")
+    ) {
+      return "Invitations";
+    }
+
+    if (
+      searchableText.includes("brand") ||
+      searchableText.includes("cultural") ||
+      searchableText.includes("ministry") ||
+      searchableText.includes("community") ||
+      searchableText.includes("retail")
+    ) {
+      return "Branding";
+    }
+
+    return "Flyers";
+  };
+
+  const designFilters = ["All", "Flyers", "Branding", "Invitations"];
+  const filteredDesigns =
+    designFilter === "All"
+      ? designProjects
+      : designProjects.filter(
+          (project) => getDesignCategory(project) === designFilter,
+        );
+  const visibleDesigns = showAllDesigns
+    ? filteredDesigns
+    : filteredDesigns.slice(0, 9);
+
   return (
-    <section id="projects" className="py-20">
+    <section id="projects" className="flex flex-col py-24 md:py-32">
+      <div className="order-2">
       <motion.h1
         transition={{ duration: 0.5 }}
         initial={{ opacity: 0, x: -100 }}
         whileInView={{ opacity: 1, x: 0 }}
-        className="font-display text-3xl md:text-5xl"
+        className="font-display text-4xl md:text-6xl"
       >
         Development Projects
       </motion.h1>
@@ -278,29 +318,29 @@ const Projects = () => {
         transition={{ duration: 0.5 }}
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        className="mt-4 max-w-2xl text-lg text-slate-300"
+        className="mt-5 max-w-2xl text-lg text-[#b9b5aa]"
       >
         A curated set of builds that highlight my focus on clean architecture,
         standout UI polish, and conversion-aware layout decisions.
       </motion.p>
 
-      <motion.div className="mt-10 grid gap-6 lg:grid-cols-2">
+      <motion.div className="mt-10 grid gap-x-6 gap-y-12 lg:grid-cols-2">
         {devProjects.map((project, index) => (
           <div
             key={index}
-            className="glass-panel rounded-3xl p-6 transition hover:-translate-y-1 hover:border-amber-200/40"
+            className="project-card group border-t border-white/15 pt-5"
           >
             <motion.div
               transition={{ duration: 1.5 }}
               initial={{ opacity: 0, x: -100 }}
               whileInView={{ opacity: 1, x: 0 }}
-              className="flex h-[240px] w-full items-center overflow-hidden rounded-2xl border border-white/10 bg-black/30"
+              className="flex h-[280px] w-full items-center overflow-hidden bg-[#171716]"
             >
               <img
                 src={project.image}
                 alt={project.title}
                 loading="lazy"
-                className="w-full object-cover"
+                className="project-image h-full w-full object-cover"
               />
             </motion.div>
             <motion.div
@@ -311,21 +351,21 @@ const Projects = () => {
             >
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <h6 className="text-2xl font-semibold">{project.title}</h6>
-                <span className="rounded-full border border-white/10 px-3 py-1 text-xs uppercase tracking-[0.25em] text-slate-400">
+                <span className="text-xs uppercase tracking-[0.18em] text-[#77736a]">
                   {project.impact}
                 </span>
               </div>
-              <p className="mt-3 text-slate-300">{project.description}</p>
+              <p className="mt-3 max-w-xl text-[#b9b5aa]">{project.description}</p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
                   href={project.link}
-                  className="rounded-full bg-amber-300 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-slate-900 hover:bg-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                  className="rounded-full bg-[#dfff00] px-4 py-2 text-xs font-bold text-[#0b0b0a]"
                 >
                   View Live
                 </a>
                 <a
                   href={project.githubLink}
-                  className="rounded-full border border-white/20 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/80 hover:border-amber-200 hover:text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                  className="rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-[#eeeae2] hover:border-[#dfff00] hover:text-[#dfff00]"
                 >
                   View Code
                 </a>
@@ -335,7 +375,7 @@ const Projects = () => {
                 {project.technologies.map((techs, idx) => (
                   <div
                     key={idx}
-                    className="rounded-full border border-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-slate-400"
+                    className="text-xs uppercase tracking-[0.15em] text-[#77736a]"
                   >
                     {techs}
                   </div>
@@ -345,13 +385,15 @@ const Projects = () => {
           </div>
         ))}
       </motion.div>
+      </div>
 
+      <div className="order-1">
       <motion.h2
         id="design"
         transition={{ duration: 0.5 }}
         initial={{ opacity: 0, x: -100 }}
         whileInView={{ opacity: 1, x: 0 }}
-        className="mt-20 font-display text-3xl md:text-5xl"
+        className="mt-24 font-display text-4xl md:text-6xl"
       >
         Design Projects
       </motion.h2>
@@ -359,48 +401,72 @@ const Projects = () => {
         transition={{ duration: 0.5 }}
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
-        className="mt-4 max-w-2xl text-lg text-slate-300"
+        className="mt-5 max-w-2xl text-lg text-[#b9b5aa]"
       >
         Visual work crafted for flyers, banners, and branded marketing assets
         that communicate quickly and look premium in print or digital spaces.
       </motion.p>
 
-      <motion.div className="mt-10 grid gap-6 lg:grid-cols-3">
-        {(showAllDesigns ? designProjects : designProjects.slice(0, 6)).map(
-          (project, index) => (
+      <div className="mt-8 flex flex-wrap items-center gap-2" aria-label="Filter design projects">
+        {designFilters.map((filter) => (
+          <button
+            key={filter}
+            type="button"
+            aria-pressed={designFilter === filter}
+            onClick={() => {
+              setDesignFilter(filter);
+              setShowAllDesigns(false);
+            }}
+            className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
+              designFilter === filter
+                ? "border-[#dfff00] bg-[#dfff00] text-[#0b0b0a]"
+                : "border-white/20 text-[#b9b5aa] hover:border-[#dfff00] hover:text-[#dfff00]"
+            }`}
+          >
+            {filter}
+            {filter === "All" && (
+              <span className="ml-2 text-xs opacity-70">{designProjects.length}</span>
+            )}
+          </button>
+        ))}
+      </div>
+
+      <motion.div className="mt-10 grid gap-x-5 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        {visibleDesigns.map((project) => (
             <div
-              key={index}
-              className="glass-panel rounded-3xl p-6 transition hover:-translate-y-1 hover:border-amber-200/40"
+              key={project.title}
+              className="project-card group cursor-pointer"
+              onClick={() => setActiveDesign(project)}
             >
               <motion.div
                 transition={{ duration: 1.2 }}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                className="flex h-[220px] w-full items-center overflow-hidden rounded-2xl border border-white/10 bg-black/30"
+                className="flex h-[260px] w-full items-center overflow-hidden border-t border-white/15 bg-[#171716] pt-5"
               >
                 <img
                   src={project.image}
                   alt={project.title}
                   loading="lazy"
-                  className="w-full object-cover"
+                  className="project-image h-full w-full object-cover"
                 />
               </motion.div>
 
-              <div className="mt-6">
+              <div className="mt-5">
                 <div className="flex items-center justify-between">
                   <h6 className="text-xl font-semibold">{project.title}</h6>
-                  <span className="rounded-full border border-white/10 px-3 py-1 text-xs uppercase tracking-[0.25em] text-slate-400">
+                  <span className="text-[10px] uppercase tracking-[0.16em] text-[#77736a]">
                     {project.impact}
                   </span>
                 </div>
-                <p className="mt-3 text-sm text-slate-300">
+                <p className="mt-3 text-sm text-[#b9b5aa]">
                   {project.description}
                 </p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {project.tools.map((tool, idx) => (
                     <div
                       key={idx}
-                      className="rounded-full border border-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-slate-400"
+                      className="text-xs uppercase tracking-[0.15em] text-[#77736a]"
                     >
                       {tool}
                     </div>
@@ -408,15 +474,17 @@ const Projects = () => {
                 </div>
                 <button
                   type="button"
-                  onClick={() => setActiveDesign(project)}
-                  className="mt-5 inline-flex rounded-full border border-white/20 px-4 py-2 text-xs font-semibold uppercase tracking-[0.2em] text-white/80 hover:border-amber-200 hover:text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+                  onClick={(event) => {
+                    event.stopPropagation();
+                    setActiveDesign(project);
+                  }}
+                  className="mt-5 inline-flex rounded-full border border-white/20 px-4 py-2 text-xs font-semibold text-[#eeeae2] hover:border-[#dfff00] hover:text-[#dfff00]"
                 >
                   View Design
                 </button>
               </div>
             </div>
-          ),
-        )}
+        ))}
       </motion.div>
 
       <div className="mt-8 flex justify-center">
@@ -424,12 +492,13 @@ const Projects = () => {
           type="button"
           aria-expanded={showAllDesigns}
           onClick={() => setShowAllDesigns((isShowingAll) => !isShowingAll)}
-          className="rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-white/85 transition hover:border-amber-200 hover:text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+          className="rounded-full border border-white/20 px-5 py-3 text-sm font-semibold text-[#eeeae2] transition hover:border-[#dfff00] hover:text-[#dfff00]"
         >
           {showAllDesigns
             ? "Show fewer designs"
-            : `See all ${designProjects.length} designs`}
+            : `See all ${filteredDesigns.length} designs`}
         </button>
+      </div>
       </div>
 
       {activeDesign &&
@@ -453,6 +522,7 @@ const Projects = () => {
               style={{
                 width: "100vw",
                 height: "100dvh",
+                position: "relative",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -463,15 +533,21 @@ const Projects = () => {
                 type="button"
                 aria-label="Close design preview"
                 onClick={() => setActiveDesign(null)}
-                className="fixed right-4 top-4 z-10 flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-black/70 text-3xl leading-none text-white shadow-lg transition hover:border-amber-200 hover:text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                className="fixed right-4 top-4 z-10 flex h-12 w-12 items-center justify-center rounded-full border border-white/30 bg-[#0b0b0a] text-3xl leading-none text-white transition hover:border-[#dfff00] hover:text-[#dfff00]"
               >
                 ×
               </button>
               <img
                 src={activeDesign.image}
                 alt={activeDesign.title}
-                className="block h-full w-full object-contain"
+                className="block h-full max-h-[calc(100dvh-110px)] w-full object-contain"
               />
+              <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-3 rounded-full border border-white/15 bg-[#0b0b0a]/90 px-5 py-3 backdrop-blur">
+                <span className="font-semibold">{activeDesign.title}</span>
+                <span className="hidden text-xs uppercase tracking-[0.16em] text-[#77736a] sm:inline">
+                  {getDesignCategory(activeDesign)}
+                </span>
+              </div>
             </div>
           </div>,
           document.body,

@@ -2,77 +2,67 @@ import { motion } from "motion/react";
 
 const Hero = () => {
   return (
-    <section id="hero" className="pt-32 pb-16">
-      <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+    <section id="hero" className="flex min-h-[820px] items-center pt-24 pb-16 md:min-h-screen">
+      <div className="grid w-full items-end gap-12 lg:grid-cols-[1.35fr_0.65fr]">
         <motion.div
-          whileInView={{ opacity: 1, x: 0 }}
-          initial={{ opacity: 0, x: -60 }}
-          transition={{ duration: 0.6 }}
-          className="flex flex-col gap-6"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65 }}
+          className="flex flex-col"
         >
-          <p className="text-xs uppercase tracking-[0.4em] text-amber-200/80">
-            Portfolio
+          <p className="mb-8 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.28em] text-[#dfff00]">
+            <span className="h-2 w-2 rounded-full bg-[#dfff00]" />
+            Available for select projects
           </p>
-          <h1 className="font-display text-5xl leading-tight md:text-6xl lg:text-7xl">
-            Designing bold, high-performing frontend experiences.
+          <h1 className="font-display max-w-5xl text-[clamp(3.7rem,8vw,7.5rem)] leading-[0.88]">
+            Visual ideas.
+            <span className="block text-[#dfff00]">Built for impact.</span>
           </h1>
-          <p className="text-lg text-slate-300">
-            I build responsive, animated interfaces that convert complex product
-            ideas into clear, elegant web journeys.
-          </p>
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+            <p className="max-w-xl text-lg leading-relaxed text-[#b9b5aa] md:text-xl">
+              Visual designer and frontend developer creating flyers, brand
+              identities, and fast digital experiences with a clear point of view.
+            </p>
+            <div className="flex flex-wrap gap-3">
             <a
               href="#projects"
-              className="rounded-full bg-amber-300 px-6 py-3 text-sm font-semibold text-slate-900 hover:bg-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              className="rounded-full bg-[#dfff00] px-6 py-3 text-sm font-bold text-[#0b0b0a] transition-transform hover:-translate-y-1"
             >
               View Projects
             </a>
             <a
+              href="#design"
+              className="rounded-full border border-[#dfff00]/60 px-6 py-3 text-sm font-semibold text-[#dfff00] transition-colors hover:bg-[#dfff00] hover:text-[#0b0b0a]"
+            >
+              Browse Designs
+            </a>
+            <a
               href="#contact"
-              className="rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white/90 hover:border-amber-200 hover:text-amber-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 focus-visible:ring-offset-2 focus-visible:ring-offset-black"
+              className="rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-[#eeeae2] transition-colors hover:border-[#dfff00] hover:text-[#dfff00]"
             >
               Let’s Collaborate
             </a>
-          </div>
-          <div className="flex flex-wrap gap-6 text-sm text-slate-400">
-            <div>
-              <p className="text-2xl font-semibold text-white">4+ years</p>
-              <p>Frontend delivery</p>
             </div>
           </div>
         </motion.div>
 
         <motion.div
-          transition={{ duration: 0.6 }}
-          initial={{ opacity: 0, x: 60 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          className="glass-panel rounded-3xl p-6"
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, delay: 0.15 }}
+          className="editorial-rule grid grid-cols-2 gap-px bg-white/10 lg:grid-cols-1"
         >
-          <div className="flex flex-col gap-6">
-            <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-white/5 to-transparent p-5">
-              <p className="text-xs uppercase tracking-[0.3em] text-slate-400">
-                Current Focus
-              </p>
-              <p className="mt-3 text-xl font-semibold text-white">
-                Crafting smooth product pages and bold marketing visuals.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-white/5 to-transparent p-5">
-              <p className="text-xs uppercase tracking-[0.3em] text-slate-400">
-                Availability
-              </p>
-              <p className="mt-3 text-xl font-semibold text-white">
-                Open for freelance collaborations.
-              </p>
-            </div>
-            <div className="rounded-2xl border border-white/10 bg-gradient-to-br from-white/5 to-transparent p-5">
-              <p className="text-xs uppercase tracking-[0.3em] text-slate-400">
-                Location
-              </p>
-              <p className="mt-3 text-xl font-semibold text-white">
-                Remote · Accra, Ghana
-              </p>
-            </div>
+          <div className="bg-[#0b0b0a] py-5 pr-5">
+            <p className="text-xs uppercase tracking-[0.22em] text-[#77736a]">Experience</p>
+            <p className="mt-2 text-3xl font-semibold">4+ years</p>
+          </div>
+          <div className="bg-[#0b0b0a] py-5 pl-5 lg:pr-5 lg:pl-0">
+            <p className="text-xs uppercase tracking-[0.22em] text-[#77736a]">Based in</p>
+            <p className="mt-2 text-xl font-semibold">Accra, Ghana</p>
+          </div>
+          <div className="col-span-2 bg-[#0b0b0a] py-5 lg:col-span-1 lg:px-0">
+            <p className="text-xs uppercase tracking-[0.22em] text-[#77736a]">Working worldwide</p>
+            <p className="mt-2 text-xl font-semibold">Remote · Open to work</p>
           </div>
         </motion.div>
       </div>

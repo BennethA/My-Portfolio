@@ -3,43 +3,29 @@ import { IoIosInformationCircle } from "react-icons/io";
 
 const About = () => {
   return (
-    <section id="about" className="py-20">
+    <section id="about" className="py-24 md:py-32">
       <motion.h1
-        transition={{ duration: 0.5 }}
-        initial={{ opacity: 0, x: -100 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        className="font-display text-3xl md:text-5xl"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="font-display text-4xl md:text-6xl"
       >
-        About the Builder
+        About my work
       </motion.h1>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:items-center">
-        <motion.div
-          transition={{ duration: 0.5 }}
-          initial={{ opacity: 0, x: -100 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          className="glass-panel rounded-3xl p-8"
-        >
-          <div className="flex flex-col gap-6">
-            <IoIosInformationCircle className="h-16 w-16 text-amber-200" />
-            <p className="text-xl font-semibold text-white">
-              I translate product goals into refined, user-centered interfaces.
-            </p>
-            <div className="flex flex-wrap gap-3 text-xs uppercase tracking-[0.3em] text-slate-400">
-              <span>UX Flow</span>
-              <span>Design Systems</span>
-              <span>Motion</span>
-              <span>Flyers</span>
-              <span>Banners</span>
-            </div>
-          </div>
-        </motion.div>
+      <div className="editorial-rule mt-8 grid gap-10 pt-8 lg:grid-cols-[0.65fr_1.35fr]">
+        <div>
+          <IoIosInformationCircle className="h-12 w-12 text-[#dfff00]" />
+          <p className="mt-6 max-w-sm text-2xl font-semibold leading-snug">
+            Design first. Built for clarity, attention, and conversion.
+          </p>
+        </div>
 
         <motion.p
-          transition={{ duration: 0.5 }}
-          initial={{ opacity: 0, x: 100 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          className="text-lg leading-relaxed text-slate-300"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-xl leading-relaxed text-[#b9b5aa] md:text-2xl"
         >
           Hello! I am Benneth Addo, a frontend developer and visual designer
           focused on building high-impact web experiences that feel premium,
